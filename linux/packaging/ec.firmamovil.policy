@@ -1,0 +1,18 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE policyconfig PUBLIC
+ "-//freedesktop//DTD PolicyKit Policy Configuration 1.0//EN"
+ "http://www.freedesktop.org/standards/PolicyKit/1/policyconfig.dtd">
+<policyconfig>
+  <vendor>Firma Móvil</vendor>
+  <action id="ec.firmamovil.unlock">
+    <description>Entrar a Firma Móvil</description>
+    <message>Confirme que es el dueño de este equipo para entrar a Firma Móvil.</message>
+    <icon_name>ec.firmamovil.firma_movil</icon_name>
+    <!-- auth_self: la contraseña del propio usuario, cada vez; no da permisos de administrador. -->
+    <defaults>
+      <allow_any>auth_self</allow_any>
+      <allow_inactive>auth_self</allow_inactive>
+      <allow_active>auth_self</allow_active>
+    </defaults>
+  </action>
+</policyconfig>
