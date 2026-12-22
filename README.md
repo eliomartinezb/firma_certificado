@@ -51,6 +51,10 @@ Sin un Windows a mano, `.github/workflows/windows.yml` la compila en GitHub y la
 - Sello de tiempo (TSA) al firmar, y abrir PDF desde otras apps.
 - Sólo firma con claves RSA; no admite token USB ni otros formatos (XML, Office).
 
+## Licencia
+El código de este proyecto usa la licencia [MIT](LICENSE). No cubre las bibliotecas de terceros ni los certificados de
+`assets/cas`, que pertenecen a sus emisores.
+
 ## Licencia de terceros
 `syncfusion_flutter_pdf` exige licencia comercial o Community (ingresos menores a
 USD 1 millón al año y menos de 5 desarrolladores).
