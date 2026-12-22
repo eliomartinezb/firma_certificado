@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:flutter/services.dart';
 
 import '../data/app_lock.dart';
 import 'common.dart';
@@ -26,7 +27,16 @@ class _LockPage extends StatelessWidget {
   final AppLock lock;
 
   @override
-  Widget build(BuildContext context) => Scaffold(
+  Widget build(BuildContext context) {
+    final brightness = Theme.of(context).brightness;
+    // Sin AppBar, nadie más ajusta los iconos de la barra de estado al tema.
+    return AnnotatedRegion(
+      value: SystemUiOverlayStyle(
+          statusBarColor: Colors.transparent,
+          statusBarBrightness: brightness,
+          statusBarIconBrightness:
+              brightness == Brightness.dark ? Brightness.light : Brightness.dark),
+      child: Scaffold(
         body: SafeArea(
           child: lock.locked
               ? EmptyState(
@@ -39,5 +49,7 @@ class _LockPage extends StatelessWidget {
                       label: const Text('Desbloquear')))
               : const Center(child: Icon(Icons.draw_outlined, size: 56)),
         ),
-      );
+      ),
+    );
+  }
 }

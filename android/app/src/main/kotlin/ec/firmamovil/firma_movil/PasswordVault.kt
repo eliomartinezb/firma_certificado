@@ -1,8 +1,10 @@
 package ec.firmamovil.firma_movil
 
 import android.content.Context
+import android.content.pm.ApplicationInfo
 import android.os.Build
 import android.security.keystore.KeyGenParameterSpec
+import android.security.keystore.KeyInfo
 import android.security.keystore.KeyPermanentlyInvalidatedException
 import android.security.keystore.KeyProperties
 import android.util.Base64
@@ -19,6 +21,7 @@ import java.security.UnrecoverableKeyException
 import javax.crypto.Cipher
 import javax.crypto.KeyGenerator
 import javax.crypto.SecretKey
+import javax.crypto.SecretKeyFactory
 import javax.crypto.spec.GCMParameterSpec
 
 /**
@@ -67,7 +70,12 @@ class PasswordVault(private val activity: FragmentActivity) : MethodChannel.Meth
 
     private fun save(id: String, password: String, reason: String, result: MethodChannel.Result) {
         delete(id)
-        val cipher = Cipher.getInstance(TRANSFORMATION).apply { init(Cipher.ENCRYPT_MODE, createKey(id)) }
+        val key = createKey(id)
+        if (!isHardwareBacked(key)) {
+            delete(id)
+            return result.error("failed", null, null)
+        }
+        val cipher = Cipher.getInstance(TRANSFORMATION).apply { init(Cipher.ENCRYPT_MODE, key) }
         authenticate(cipher, reason, result) {
             val data = it.iv + it.doFinal(password.toByteArray())
             check(prefs.edit().putString(id, Base64.encodeToString(data, Base64.NO_WRAP)).commit())
@@ -104,6 +112,20 @@ class PasswordVault(private val activity: FragmentActivity) : MethodChannel.Meth
         }
         // No todos los teléfonos tienen un chip de seguridad aparte.
         return try { generate(true) } catch (e: Exception) { generate(false) }
+    }
+
+    /** Sin un chip que proteja la clave no se guarda nada. Los emuladores no lo tienen. */
+    private fun isHardwareBacked(key: SecretKey): Boolean {
+        if (activity.applicationInfo.flags and ApplicationInfo.FLAG_DEBUGGABLE != 0) return true
+        val info = SecretKeyFactory.getInstance(key.algorithm, "AndroidKeyStore")
+            .getKeySpec(key, KeyInfo::class.java) as KeyInfo
+        if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.S) {
+            return info.securityLevel == KeyProperties.SECURITY_LEVEL_TRUSTED_ENVIRONMENT ||
+                info.securityLevel == KeyProperties.SECURITY_LEVEL_STRONGBOX ||
+                info.securityLevel == KeyProperties.SECURITY_LEVEL_UNKNOWN_SECURE
+        }
+        @Suppress("DEPRECATION")
+        return info.isInsideSecureHardware
     }
 
     private fun authenticate(

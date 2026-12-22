@@ -3,6 +3,7 @@ import 'package:firma_movil/data/app_lock.dart';
 import 'package:firma_movil/data/password_vault.dart';
 import 'package:firma_movil/data/services.dart';
 import 'package:firma_movil/main.dart';
+import 'package:firma_movil/ui/common.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_secure_storage/flutter_secure_storage.dart';
@@ -134,6 +135,41 @@ void main() {
       await t.pump();
       expect(prompts, 1);
       expect(lock.locked, isTrue);
+    });
+  });
+
+  group('campo de contraseña', () {
+    testWidgets('no se copia, y se borra al salir de la app', (t) async {
+      final copied = <Object?>[];
+      messenger.setMockMethodCallHandler(SystemChannels.platform, (c) async {
+        if (c.method == 'Clipboard.setData') copied.add(c.arguments);
+        return null;
+      });
+      addTearDown(() => messenger.setMockMethodCallHandler(SystemChannels.platform, null));
+      final text = TextEditingController();
+      addTearDown(text.dispose);
+      await t.pumpWidget(MaterialApp(home: Scaffold(body: PasswordField(controller: text))));
+      await t.enterText(find.byType(TextField), 'secreta');
+      await t.tap(find.byTooltip('Mostrar contraseña'));
+      await t.pump();
+      text.selection = const TextSelection(baseOffset: 0, extentOffset: 7);
+      await t.pump();
+      for (final key in [LogicalKeyboardKey.keyC, LogicalKeyboardKey.keyX]) {
+        await t.sendKeyDownEvent(LogicalKeyboardKey.controlLeft);
+        await t.sendKeyEvent(key);
+        await t.sendKeyUpEvent(LogicalKeyboardKey.controlLeft);
+      }
+      expect(copied, isEmpty);
+      expect(text.text, 'secreta');
+
+      t.binding.handleAppLifecycleStateChanged(AppLifecycleState.inactive);
+      expect(text.text, 'secreta', reason: 'el aviso biométrico no la borra');
+      t.binding.handleAppLifecycleStateChanged(AppLifecycleState.hidden);
+      expect(text.text, isEmpty);
+      t.binding.handleAppLifecycleStateChanged(AppLifecycleState.inactive);
+      t.binding.handleAppLifecycleStateChanged(AppLifecycleState.resumed);
+      await t.pump();
+      expect(find.byTooltip('Mostrar contraseña'), findsOneWidget);
     });
   });
 

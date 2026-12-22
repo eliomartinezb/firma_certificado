@@ -143,14 +143,21 @@ class SignResult {
 // El trabajo pesado corre en otro isolate para no congelar la interfaz. Son
 // funciones de nivel superior para no capturar widgets en el mensaje.
 
-Future<SigningIdentity> openCertificate(Uint8List p12, String password) =>
-    Isolate.run(() => readPkcs12(p12, password));
+/// La parte pública de un .p12.
+typedef PublicIdentity = ({X509Cert certificate, List<X509Cert> chain});
+
+/// Comprueba la contraseña. La clave privada no sale del isolate, cuya memoria
+/// se libera al terminar.
+Future<PublicIdentity> openCertificate(Uint8List p12, String password) => Isolate.run(() {
+      final id = readPkcs12(p12, password);
+      return (certificate: id.certificate, chain: id.chain);
+    });
 
 Future<RevocationResult> _checkRevocation(
         X509Cert c, X509Cert? issuer, List<X509Cert> anchors) =>
     Isolate.run(() => RevocationChecker().check(c, issuer, anchors: anchors));
 
-Future<CertificateReport> validateCertificate(SigningIdentity id) async {
+Future<CertificateReport> validateCertificate(PublicIdentity id) async {
   final anchors = await TrustStore.load();
   final chain = buildChain(id.certificate,
       pool: id.chain, anchors: anchors, at: DateTime.now().toUtc());
@@ -171,23 +178,27 @@ Future<List<SignatureReport>> verifyDocument(Uint8List pdf) async {
 
 Future<SignResult> signDocument(
     Uint8List pdf, Uint8List p12, String password, SignRequest request) async {
-  final id = await openCertificate(p12, password);
-  final report = await validateCertificate(id);
-  if (report.revocation.status == Revocation.revoked) {
-    throw SigningError('Este certificado fue revocado por su emisor; no se puede firmar con él.');
-  }
-  final signed = await _signAndCheck(pdf, id, request);
-  return SignResult(signed, report.revocation.status == Revocation.good);
+  final anchors = await TrustStore.load();
+  return Isolate.run(() => _sign(pdf, p12, password, request, anchors));
 }
 
-Future<Uint8List> _signAndCheck(Uint8List pdf, SigningIdentity id, SignRequest request) =>
-    Isolate.run(() async {
-      final before = verifyPdf(pdf).where((r) => r.intact).length;
-      final out = await signPdf(pdf, id, request);
-      final after = verifyPdf(out);
-      // Nunca se entrega un documento cuya firma no se pueda verificar.
-      if (after.where((r) => r.intact).length != before + 1 || !after.last.coversWholeFile) {
-        throw SigningError('La firma no superó la comprobación final. No se generó el documento.');
-      }
-      return out;
-    });
+/// Todo en un mismo isolate, para que la clave privada no salga de él.
+Future<SignResult> _sign(Uint8List pdf, Uint8List p12, String password, SignRequest request,
+    List<X509Cert> anchors) async {
+  final id = readPkcs12(p12, password);
+  final chain = buildChain(id.certificate,
+      pool: id.chain, anchors: anchors, at: DateTime.now().toUtc());
+  final revocation =
+      await RevocationChecker().check(id.certificate, chain.issuer, anchors: anchors);
+  if (revocation.status == Revocation.revoked) {
+    throw SigningError('Este certificado fue revocado por su emisor; no se puede firmar con él.');
+  }
+  final before = verifyPdf(pdf).where((r) => r.intact).length;
+  final out = await signPdf(pdf, id, request);
+  final after = verifyPdf(out);
+  // Nunca se entrega un documento cuya firma no se pueda verificar.
+  if (after.where((r) => r.intact).length != before + 1 || !after.last.coversWholeFile) {
+    throw SigningError('La firma no superó la comprobación final. No se generó el documento.');
+  }
+  return SignResult(out, revocation.status == Revocation.good);
+}

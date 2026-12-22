@@ -16,6 +16,7 @@ Requiere Flutter 3.44.8.
 - `lib/core`: ASN.1, X.509, PKCS#12, CMS, revocación (OCSP/CRL), firma y verificación. Sin interfaz.
 - `lib/data`: almacén seguro de certificados y operaciones en segundo plano.
 - `lib/ui`: pantallas Firmar, Verificar y Certificados.
+- Tema claro, oscuro o igual que el sistema: se elige en la barra superior (`lib/data/theme_setting.dart`).
 - `assets/cas`: certificados de las entidades de confianza (ver `LEEME.md`).
 
 ## Acceso y contraseñas
@@ -23,6 +24,10 @@ Requiere Flutter 3.44.8.
 - La contraseña del certificado sólo se guarda si el usuario lo pide. La entrega el Keychain o el Keystore tras la
   biometría, en cada firma; el código del teléfono no sirve y se pierde si se registra otra cara o huella
   (`lib/data/password_vault.dart`, `ios/Runner/PasswordVault.swift` y `PasswordVault.kt`).
+- En Android sólo se guarda si el teléfono protege la clave por hardware (los emuladores sirven en modo de depuración).
+- La clave privada se descifra en un isolate aparte, que se destruye al terminar de firmar.
+- La contraseña a medio escribir se borra al salir de la app y no se puede copiar. En iOS no se admiten teclados de otras
+  apps; en Android no hay capturas de pantalla ni ventanas de otras apps encima.
 
 ## Computadores
 | | Bloqueo al entrar | Guardar la contraseña |
@@ -43,6 +48,7 @@ Sin un Windows a mano, `.github/workflows/windows.yml` la compila en GitHub y la
 `tool/comprobar_escritorio.dart` (que también sirve en macOS y Linux).
 
 ## Pendiente
+- Antes de publicar en Android: firmar con una clave propia. `build.gradle.kts` usa todavía la de depuración.
 - Compilar y probar en Windows y Linux: el código está, pero nunca se ha ejecutado ahí.
 - Para repartir la versión de Mac hay que firmarla con «Developer ID» y notarizarla con Apple.
 - Probar la biometría en teléfonos reales: el simulador de iPhone sólo la imita, y en Android no se ha probado guardar la

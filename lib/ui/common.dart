@@ -7,6 +7,11 @@ import 'package:intl/intl.dart';
 import '../core/pdf_signer.dart';
 import '../core/pkcs12.dart';
 import '../data/password_vault.dart';
+import '../data/theme_setting.dart';
+
+const _seed = Color(0xFF0B5C6B);
+final lightColors = ColorScheme.fromSeed(seedColor: _seed);
+final darkColors = ColorScheme.fromSeed(seedColor: _seed, brightness: Brightness.dark);
 
 String formatDate(DateTime d) => DateFormat('dd/MM/yyyy').format(d.toLocal());
 String formatDateTime(DateTime d) => DateFormat('dd/MM/yyyy HH:mm').format(d.toLocal());
@@ -34,16 +39,31 @@ class PickedDocument {
   final Uint8List bytes;
 }
 
-Future<PickedDocument?> pickPdf() async {
-  final f = await FilePicker.pickFile(type: FileType.custom, allowedExtensions: ['pdf']);
-  return f == null ? null : PickedDocument(f.name, await f.readAsBytes());
-}
+Future<PickedDocument?> pickPdf() =>
+    _pick(() => FilePicker.pickFile(type: FileType.custom, allowedExtensions: ['pdf']));
 
 /// Android no reconoce bien el tipo .p12, así que se permite cualquier archivo
 /// y se valida el contenido al abrirlo.
-Future<PickedDocument?> pickCertificate() async {
-  final f = await FilePicker.pickFile();
-  return f == null ? null : PickedDocument(f.name, await f.readAsBytes());
+Future<PickedDocument?> pickCertificate() => _pick(FilePicker.pickFile);
+
+Future<PickedDocument?> _pick(Future<PlatformFile?> Function() pick) async {
+  try {
+    final f = await pick();
+    return f == null ? null : PickedDocument(f.name, await f.readAsBytes());
+  } finally {
+    await clearPickedFiles();
+  }
+}
+
+/// En iOS y Android el selector deja una copia de cada archivo elegido, también
+/// de los .p12, en la carpeta temporal de la app.
+Future<void> clearPickedFiles() async {
+  if (isDesktop) return; // Ahí se lee el archivo original.
+  try {
+    await FilePicker.clearTemporaryFiles();
+  } catch (_) {
+    // El sistema también vacía esa carpeta; no impide seguir.
+  }
 }
 
 class PasswordField extends StatefulWidget {
@@ -57,8 +77,45 @@ class PasswordField extends StatefulWidget {
 
 class _PasswordFieldState extends State<PasswordField> {
   bool _hidden = true;
+
+  /// Al salir de la app no queda una contraseña a medio escribir.
+  late final _lifecycle = AppLifecycleListener(onHide: () {
+    widget.controller.clear();
+    setState(() => _hidden = true);
+  });
+
   @override
-  Widget build(BuildContext context) => TextField(
+  void initState() {
+    super.initState();
+    _lifecycle;
+  }
+
+  @override
+  void dispose() {
+    _lifecycle.dispose();
+    super.dispose();
+  }
+
+  /// Se puede pegar desde un gestor de contraseñas, pero no copiar: otras apps
+  /// leen el portapapeles.
+  static const _allowed = {
+    ContextMenuButtonType.paste,
+    ContextMenuButtonType.selectAll,
+    ContextMenuButtonType.delete,
+  };
+
+  @override
+  Widget build(BuildContext context) => Actions(
+      actions: {CopySelectionTextIntent: CallbackAction<CopySelectionTextIntent>(onInvoke: (_) => null)},
+      child: TextField(
+        enableIMEPersonalizedLearning: false,
+        contextMenuBuilder: (_, field) => AdaptiveTextSelectionToolbar.buttonItems(
+          anchors: field.contextMenuAnchors,
+          buttonItems: [
+            for (final b in field.contextMenuButtonItems)
+              if (_allowed.contains(b.type)) b,
+          ],
+        ),
         controller: widget.controller,
         obscureText: _hidden,
         autocorrect: false,
@@ -75,7 +132,7 @@ class _PasswordFieldState extends State<PasswordField> {
             onPressed: () => setState(() => _hidden = !_hidden),
           ),
         ),
-      );
+      ));
 }
 
 String get biometricName =>
@@ -123,6 +180,29 @@ class _RememberPasswordState extends State<RememberPassword> {
               style: Theme.of(context).textTheme.bodySmall),
           _ => const SizedBox.shrink(),
         },
+      );
+}
+
+/// Menú para elegir el tema, en la barra de las pantallas principales.
+class ThemeButton extends StatelessWidget {
+  const ThemeButton({super.key});
+  @override
+  Widget build(BuildContext context) => PopupMenuButton<ThemeMode>(
+        tooltip: 'Tema',
+        icon: Icon(Theme.of(context).brightness == Brightness.dark
+            ? Icons.dark_mode_outlined
+            : Icons.light_mode_outlined),
+        initialValue: themeSetting.value,
+        onSelected: themeSetting.choose,
+        itemBuilder: (_) => [
+          for (final (mode, text) in const [
+            (ThemeMode.system, 'Igual que el sistema'),
+            (ThemeMode.light, 'Claro'),
+            (ThemeMode.dark, 'Oscuro'),
+          ])
+            CheckedPopupMenuItem(
+                value: mode, checked: mode == themeSetting.value, child: Text(text)),
+        ],
       );
 }
 

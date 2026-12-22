@@ -29,7 +29,7 @@ class SignPage extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) => Scaffold(
-        appBar: AppBar(title: const Text('Firmar')),
+        appBar: AppBar(title: const Text('Firmar'), actions: const [ThemeButton()]),
         body: EmptyState(
           icon: Icons.draw_outlined,
           title: 'Firme un documento PDF',
@@ -151,7 +151,8 @@ class _PlaceStampPageState extends State<PlaceStampPage> {
           void moveTo(Offset p) => setState(() => _position = Offset(
               freeW <= 0 ? 0 : ((p.dx - w / 2) / freeW).clamp(0, 1),
               freeH <= 0 ? 0 : ((p.dy - h / 2) / freeH).clamp(0, 1)));
-          final color = Theme.of(context).colorScheme.primary;
+          // La hoja es blanca también en modo oscuro.
+          final color = lightColors.primary;
           return GestureDetector(
             behavior: HitTestBehavior.opaque,
             onTapDown: (d) => moveTo(d.localPosition),
@@ -438,7 +439,10 @@ class SignedPage extends StatelessWidget {
                         'No se pudo consultar si su certificado está revocado.'),
                 ]),
               ),
-              Expanded(child: PdfViewer.data(result.pdf, sourceName: _fileName)),
+              Expanded(child: PdfViewer.data(result.pdf,
+                  sourceName: _fileName,
+                  params: PdfViewerParams(
+                      backgroundColor: Theme.of(context).colorScheme.surfaceContainerHighest))),
               Padding(
                 padding: const EdgeInsets.all(16),
                 child: SizedBox(

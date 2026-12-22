@@ -37,7 +37,7 @@ class _VerifyPageState extends State<VerifyPage> {
   Widget build(BuildContext context) {
     final reports = _reports;
     return Scaffold(
-      appBar: AppBar(title: const Text('Verificar')),
+      appBar: AppBar(title: const Text('Verificar'), actions: const [ThemeButton()]),
       floatingActionButton: reports == null
           ? null
           : FloatingActionButton.extended(

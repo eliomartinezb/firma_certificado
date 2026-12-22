@@ -1,6 +1,5 @@
 import 'package:flutter/material.dart';
 
-import '../core/pkcs12.dart';
 import '../core/revocation.dart';
 import '../core/x509.dart';
 import '../data/password_vault.dart';
@@ -37,17 +36,17 @@ Future<void> rememberPassword(BuildContext context, SavedCertificate c, String p
   }
 }
 
-typedef OpenedCertificate = ({SigningIdentity identity, String password, bool remember});
+typedef OpenedCertificate = ({PublicIdentity identity, String password, bool remember});
 
 Future<OpenedCertificate?> askPassword(BuildContext context, String name,
-        Future<SigningIdentity> Function(String) open) =>
+        Future<PublicIdentity> Function(String) open) =>
     showDialog<OpenedCertificate>(
         context: context, builder: (_) => _PasswordDialog(name: name, open: open));
 
 class _PasswordDialog extends StatefulWidget {
   const _PasswordDialog({required this.name, required this.open});
   final String name;
-  final Future<SigningIdentity> Function(String) open;
+  final Future<PublicIdentity> Function(String) open;
   @override
   State<_PasswordDialog> createState() => _PasswordDialogState();
 }
@@ -135,7 +134,7 @@ class _CertificatesPageState extends State<CertificatesPage> {
   }
 
   Future<void> _validate(SavedCertificate c) async {
-    SigningIdentity? id;
+    PublicIdentity? id;
     if (c.hasPassword) {
       try {
         final p = await _store.readPassword(c, 'Revisar el certificado de ${c.name}');
@@ -197,7 +196,7 @@ class _CertificatesPageState extends State<CertificatesPage> {
   Widget build(BuildContext context) {
     final items = _items;
     return Scaffold(
-      appBar: AppBar(title: const Text('Certificados')),
+      appBar: AppBar(title: const Text('Certificados'), actions: const [ThemeButton()]),
       floatingActionButton: items == null || items.isEmpty
           ? null
           : FloatingActionButton.extended(
@@ -244,7 +243,7 @@ class _CertificatesPageState extends State<CertificatesPage> {
 
 class CertificateDetailPage extends StatefulWidget {
   const CertificateDetailPage({super.key, required this.identity});
-  final SigningIdentity identity;
+  final PublicIdentity identity;
   @override
   State<CertificateDetailPage> createState() => _CertificateDetailPageState();
 }

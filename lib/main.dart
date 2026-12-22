@@ -2,12 +2,19 @@ import 'package:flutter/material.dart';
 import 'package:flutter_localizations/flutter_localizations.dart';
 
 import 'data/app_lock.dart';
+import 'data/theme_setting.dart';
 import 'ui/certificates_page.dart';
+import 'ui/common.dart';
 import 'ui/lock_page.dart';
 import 'ui/sign_page.dart';
 import 'ui/verify_page.dart';
 
-void main() => runApp(const FirmaMovilApp());
+Future<void> main() async {
+  WidgetsFlutterBinding.ensureInitialized();
+  // Antes de dibujar, para no mostrar un instante el otro tema.
+  await themeSetting.load();
+  runApp(const FirmaMovilApp());
+}
 
 class FirmaMovilApp extends StatefulWidget {
   const FirmaMovilApp({super.key, this.lock});
@@ -22,6 +29,8 @@ class _FirmaMovilAppState extends State<FirmaMovilApp> {
   @override
   void initState() {
     super.initState();
+    // Por si la app se cerró a mitad de una selección.
+    clearPickedFiles();
     // Antes que MaterialApp, para recibir «atrás» primero.
     WidgetsBinding.instance.addObserver(_lock);
     WidgetsBinding.instance.addPostFrameCallback((_) => _lock.unlock());
@@ -33,20 +42,21 @@ class _FirmaMovilAppState extends State<FirmaMovilApp> {
     super.dispose();
   }
 
-  ThemeData _theme(Brightness b) => ThemeData(
-      colorScheme: ColorScheme.fromSeed(seedColor: const Color(0xFF0B5C6B), brightness: b));
-
   @override
-  Widget build(BuildContext context) => MaterialApp(
-        title: 'Puño y Letra',
-        debugShowCheckedModeBanner: false,
-        locale: const Locale('es'),
-        supportedLocales: const [Locale('es')],
-        localizationsDelegates: GlobalMaterialLocalizations.delegates,
-        theme: _theme(Brightness.light),
-        darkTheme: _theme(Brightness.dark),
-        builder: (_, child) => LockGate(lock: _lock, child: child!),
-        home: const HomePage(),
+  Widget build(BuildContext context) => ValueListenableBuilder(
+        valueListenable: themeSetting,
+        builder: (_, mode, _) => MaterialApp(
+          title: 'Puño y Letra',
+          debugShowCheckedModeBanner: false,
+          locale: const Locale('es'),
+          supportedLocales: const [Locale('es')],
+          localizationsDelegates: GlobalMaterialLocalizations.delegates,
+          theme: ThemeData(colorScheme: lightColors),
+          darkTheme: ThemeData(colorScheme: darkColors),
+          themeMode: mode,
+          builder: (_, child) => LockGate(lock: _lock, child: child!),
+          home: const HomePage(),
+        ),
       );
 }
 
