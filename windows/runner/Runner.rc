@@ -90,12 +90,12 @@ BEGIN
         BLOCK "040904e4"
         BEGIN
             VALUE "CompanyName", "ec.firmamovil" "\0"
-            VALUE "FileDescription", "Firma Movil" "\0"
+            VALUE "FileDescription", "Puño y Letra" "\0"
             VALUE "FileVersion", VERSION_AS_STRING "\0"
             VALUE "InternalName", "firma_movil" "\0"
             VALUE "LegalCopyright", "Copyright (C) 2026 ec.firmamovil. All rights reserved." "\0"
             VALUE "OriginalFilename", "firma_movil.exe" "\0"
-            VALUE "ProductName", "Firma Movil" "\0"
+            VALUE "ProductName", "Puño y Letra" "\0"
             VALUE "ProductVersion", VERSION_AS_STRING "\0"
         END
     END

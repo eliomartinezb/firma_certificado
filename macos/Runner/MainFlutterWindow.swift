@@ -7,7 +7,7 @@ class MainFlutterWindow: NSWindow {
     let windowFrame = self.frame
     self.contentViewController = flutterViewController
     self.setFrame(windowFrame, display: true)
-    self.title = "Firma Móvil"
+    self.title = "Puño y Letra"
     self.setContentSize(NSSize(width: 1000, height: 780))
     self.contentMinSize = NSSize(width: 400, height: 600)
     self.center()

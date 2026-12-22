@@ -1,0 +1,31 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- El dibujo de tool/icono.svg, dentro de la zona que ningún recorte de Android tapa. -->
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="108dp"
+    android:height="108dp"
+    android:viewportWidth="1536"
+    android:viewportHeight="1536">
+    <group
+        android:pivotX="512"
+        android:pivotY="512"
+        android:scaleX="0.92"
+        android:scaleY="0.92"
+        android:translateX="256"
+        android:translateY="256">
+        <path
+            android:pathData="M300 372 C352 226 660 168 726 330 C782 474 620 584 462 560"
+            android:strokeColor="#0B4F5C"
+            android:strokeWidth="76"
+            android:strokeLineCap="round"
+            android:strokeLineJoin="round" />
+        <path
+            android:pathData="M496 262 C486 450 462 610 392 742 C336 846 190 850 212 748 C236 650 440 694 580 734 C680 762 766 748 820 694"
+            android:strokeColor="#0B4F5C"
+            android:strokeWidth="76"
+            android:strokeLineCap="round"
+            android:strokeLineJoin="round" />
+        <path
+            android:fillColor="#E4572E"
+            android:pathData="M720 570 a50 50 0 1 0 100 0 a50 50 0 1 0 -100 0Z" />
+    </group>
+</vector>

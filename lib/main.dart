@@ -38,7 +38,7 @@ class _FirmaMovilAppState extends State<FirmaMovilApp> {
 
   @override
   Widget build(BuildContext context) => MaterialApp(
-        title: 'Firma Móvil',
+        title: 'Puño y Letra',
         debugShowCheckedModeBanner: false,
         locale: const Locale('es'),
         supportedLocales: const [Locale('es')],

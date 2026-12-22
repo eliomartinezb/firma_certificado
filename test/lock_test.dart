@@ -49,7 +49,7 @@ void main() {
       await t.pumpWidget(FirmaMovilApp(lock: lock));
       await t.pump();
       expect(find.text('Elegir PDF'), findsNothing);
-      expect(find.text('Firma Móvil está bloqueada'), findsOneWidget);
+      expect(find.text('Puño y Letra está bloqueada'), findsOneWidget);
       expect(prompts, 1);
       expect(await t.binding.handlePopRoute(), isTrue);
 

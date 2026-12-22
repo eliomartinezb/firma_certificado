@@ -31,7 +31,7 @@ class _LockPage extends StatelessWidget {
           child: lock.locked
               ? EmptyState(
                   icon: Icons.lock_outline,
-                  title: 'Firma Móvil está bloqueada',
+                  title: 'Puño y Letra está bloqueada',
                   text: lock.message ?? 'Confirme que es el dueño de este dispositivo para entrar.',
                   action: FilledButton.icon(
                       onPressed: lock.busy ? null : lock.unlock,

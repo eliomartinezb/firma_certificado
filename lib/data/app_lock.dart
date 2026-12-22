@@ -57,10 +57,10 @@ class AppLock extends ChangeNotifier with WidgetsBindingObserver {
 
   static Future<bool> _localAuthPrompt() => LocalAuthentication().authenticate(
         localizedReason: defaultTargetPlatform == TargetPlatform.macOS
-            ? 'entrar a Firma Móvil' // macOS escribe «“Firma Móvil” intenta…» antes.
+            ? 'entrar a Puño y Letra' // macOS escribe «“Puño y Letra” intenta…» antes.
             : 'Confirme que es el dueño de este dispositivo para entrar.',
         authMessages: const [
-          AndroidAuthMessages(signInTitle: 'Entrar a Firma Móvil', signInHint: ''),
+          AndroidAuthMessages(signInTitle: 'Entrar a Puño y Letra', signInHint: ''),
         ],
       );
 

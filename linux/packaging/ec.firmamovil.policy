@@ -3,10 +3,10 @@
  "-//freedesktop//DTD PolicyKit Policy Configuration 1.0//EN"
  "http://www.freedesktop.org/standards/PolicyKit/1/policyconfig.dtd">
 <policyconfig>
-  <vendor>Firma Móvil</vendor>
+  <vendor>Puño y Letra</vendor>
   <action id="ec.firmamovil.unlock">
-    <description>Entrar a Firma Móvil</description>
-    <message>Confirme que es el dueño de este equipo para entrar a Firma Móvil.</message>
+    <description>Entrar a Puño y Letra</description>
+    <message>Confirme que es el dueño de este equipo para entrar a Puño y Letra.</message>
     <icon_name>ec.firmamovil.firma_movil</icon_name>
     <!-- auth_self: la contraseña del propio usuario, cada vez; no da permisos de administrador. -->
     <defaults>

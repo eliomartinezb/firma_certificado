@@ -32,7 +32,7 @@ cat > "$root/DEBIAN/control" <<CONTROL
 Package: firma-movil
 Version: $version
 Architecture: $arch
-Maintainer: Firma Movil <noreply@firmamovil.invalid>
+Maintainer: Puño y Letra <noreply@firmamovil.invalid>
 Section: utils
 Priority: optional
 Depends: libgtk-3-0, libsecret-1-0, polkitd | policykit-1, xdg-desktop-portal

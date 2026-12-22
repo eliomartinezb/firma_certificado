@@ -1,4 +1,4 @@
-# Firma Móvil
+# Puño y Letra: firma electrónica
 
 App Flutter (iOS, Android y macOS; Windows y Linux sin probar) para firmar y verificar PDF con certificados `.p12`/`.pfx`.
 Proyecto independiente; no es la aplicación oficial FirmaEC.

@@ -1,6 +1,6 @@
 [Desktop Entry]
 Type=Application
-Name=Firma Móvil
+Name=Puño y Letra
 Comment=Firme y verifique documentos PDF con su certificado
 Exec=firma-movil
 Icon=ec.firmamovil.firma_movil

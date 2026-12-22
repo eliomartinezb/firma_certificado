@@ -27,7 +27,7 @@ int APIENTRY wWinMain(_In_ HINSTANCE instance, _In_opt_ HINSTANCE prev,
   FlutterWindow window(project);
   Win32Window::Point origin(10, 10);
   Win32Window::Size size(1000, 780);
-  if (!window.Create(L"Firma M\u00F3vil", origin, size)) {
+  if (!window.Create(L"Pu\u00F1o y Letra", origin, size)) {
     return EXIT_FAILURE;
   }
   window.SetQuitOnClose(true);
