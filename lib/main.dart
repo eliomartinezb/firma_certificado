@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter_localizations/flutter_localizations.dart';
 
 import 'data/app_lock.dart';
+import 'data/services.dart';
 import 'data/theme_setting.dart';
 import 'ui/certificates_page.dart';
 import 'ui/common.dart';
@@ -67,7 +68,27 @@ class HomePage extends StatefulWidget {
 }
 
 class _HomePageState extends State<HomePage> {
-  int _tab = 0;
+  static const _certificates = 2;
+  int? _chosen;
+  bool _noCertificates = false;
+
+  /// Sin certificados no se puede firmar, así que se empieza por agregarlos.
+  int get _tab => _chosen ?? (_noCertificates ? _certificates : 0);
+
+  @override
+  void initState() {
+    super.initState();
+    _chooseStart();
+  }
+
+  Future<void> _chooseStart() async {
+    try {
+      final empty = (await CertificateStore().list()).isEmpty;
+      if (mounted) setState(() => _noCertificates = empty);
+    } catch (_) {
+      // Se queda en Firmar; Certificados muestra el error al abrirla.
+    }
+  }
 
   @override
   Widget build(BuildContext context) => Scaffold(
@@ -78,7 +99,7 @@ class _HomePageState extends State<HomePage> {
         },
         bottomNavigationBar: NavigationBar(
           selectedIndex: _tab,
-          onDestinationSelected: (i) => setState(() => _tab = i),
+          onDestinationSelected: (i) => setState(() => _chosen = i),
           destinations: const [
             NavigationDestination(icon: Icon(Icons.draw_outlined), label: 'Firmar'),
             NavigationDestination(icon: Icon(Icons.fact_check_outlined), label: 'Verificar'),
