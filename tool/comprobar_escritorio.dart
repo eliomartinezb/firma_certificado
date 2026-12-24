@@ -72,7 +72,7 @@ Future<void> main() async {
   await _step('pantalla de inicio', () => _capture('inicio'));
   await _step('pantalla del documento firmado', () {
     late BuildContext context;
-    void visit(Element e) => e.widget is SignPage ? context = e : e.visitChildren(visit);
+    void visit(Element e) => e.widget is HomePage ? context = e : e.visitChildren(visit);
     WidgetsBinding.instance.rootElement!.visitChildren(visit);
     unawaited(Navigator.of(context).push(MaterialPageRoute<void>(
         builder: (_) => SignedPage(result: signed, originalName: 'recortado.pdf'))));
