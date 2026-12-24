@@ -6,6 +6,7 @@ import 'package:intl/intl.dart';
 
 import '../core/pdf_signer.dart';
 import '../core/pkcs12.dart';
+import '../data/crash_reports.dart';
 import '../data/password_vault.dart';
 import '../data/theme_setting.dart';
 
@@ -26,7 +27,16 @@ String errorText(Object e) => switch (e) {
       _ => 'Ocurrió un error inesperado. Inténtelo de nuevo.',
     };
 
+/// Informa los errores que la app no preveía; los demás son avisos al usuario.
+void reportUnexpected(Object e, [StackTrace? stack]) {
+  if (e is SigningError || e is WrongPassword || e is InvalidCertificateFile || e is VaultException) {
+    return;
+  }
+  crashReports.record(e, stack ?? (e is Error ? e.stackTrace : null) ?? StackTrace.current);
+}
+
 void showError(BuildContext context, Object e) {
+  reportUnexpected(e);
   debugPrint('Error: ${e.runtimeType}');
   ScaffoldMessenger.of(context)
     ..hideCurrentSnackBar()
@@ -183,25 +193,60 @@ class _RememberPasswordState extends State<RememberPassword> {
       );
 }
 
-/// Menú para elegir el tema, en la barra de las pantallas principales.
-class ThemeButton extends StatelessWidget {
-  const ThemeButton({super.key});
+/// Tema e informes de fallos, en la barra de las pantallas principales.
+class SettingsButton extends StatelessWidget {
+  const SettingsButton({super.key});
+
+  Future<void> _askReports(BuildContext context) async {
+    final enabled = await showDialog<bool>(
+      context: context,
+      builder: (context) => AlertDialog(
+        title: const Text('Informes de fallos'),
+        scrollable: true,
+        content: const Text(
+            'Si la app falla, puede enviar un informe a Firebase Crashlytics, de Google, para '
+            'ayudar a corregirlo.\n\n'
+            'Incluye el tipo de error, el lugar del código, el modelo y sistema del teléfono, y un '
+            'identificador de la instalación. La app no agrega sus documentos, certificados ni '
+            'contraseñas.\n\n'
+            'Puede cambiarlo cuando quiera.'),
+        actions: [
+          TextButton(
+              onPressed: () => Navigator.pop(context, false), child: const Text('No enviar')),
+          FilledButton(onPressed: () => Navigator.pop(context, true), child: const Text('Enviar')),
+        ],
+      ),
+    );
+    if (enabled == null) return;
+    try {
+      await crashReports.choose(enabled);
+    } catch (e) {
+      if (context.mounted) showError(context, e);
+    }
+  }
+
   @override
-  Widget build(BuildContext context) => PopupMenuButton<ThemeMode>(
-        tooltip: 'Tema',
-        icon: Icon(Theme.of(context).brightness == Brightness.dark
-            ? Icons.dark_mode_outlined
-            : Icons.light_mode_outlined),
-        initialValue: themeSetting.value,
-        onSelected: themeSetting.choose,
+  Widget build(BuildContext context) => PopupMenuButton<VoidCallback>(
+        tooltip: 'Ajustes',
+        icon: const Icon(Icons.settings_outlined),
+        onSelected: (action) => action(),
         itemBuilder: (_) => [
           for (final (mode, text) in const [
-            (ThemeMode.system, 'Igual que el sistema'),
-            (ThemeMode.light, 'Claro'),
-            (ThemeMode.dark, 'Oscuro'),
+            (ThemeMode.system, 'Tema del sistema'),
+            (ThemeMode.light, 'Tema claro'),
+            (ThemeMode.dark, 'Tema oscuro'),
           ])
             CheckedPopupMenuItem(
-                value: mode, checked: mode == themeSetting.value, child: Text(text)),
+                value: () => themeSetting.choose(mode),
+                checked: mode == themeSetting.value,
+                child: Text(text)),
+          if (crashReports.available) ...[
+            const PopupMenuDivider(),
+            CheckedPopupMenuItem(
+                value: () => _askReports(context),
+                checked: crashReports.value,
+                child: const Text('Enviar informes de fallos')),
+          ],
         ],
       );
 }
