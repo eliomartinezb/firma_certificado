@@ -1,4 +1,4 @@
-package ec.firmamovil.firma_movil
+package com.eliomartinezb.punoyletra
 
 import android.content.Context
 import android.content.pm.ApplicationInfo

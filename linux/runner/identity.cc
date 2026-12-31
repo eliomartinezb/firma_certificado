@@ -5,8 +5,8 @@
 // Los instala el paquete .deb. Quitar la política exige ser administrador, así
 // que su ausencia sólo significa que la app se ejecuta sin instalar.
 static const char kPolicyFile[] =
-    "/usr/share/polkit-1/actions/ec.firmamovil.policy";
-static const char kAction[] = "ec.firmamovil.unlock";
+    "/usr/share/polkit-1/actions/com.eliomartinezb.punoyletra.policy";
+static const char kAction[] = "com.eliomartinezb.punoyletra.unlock";
 static const guint32 kAllowUserInteraction = 1;
 
 // Resultados: ok, cancelled, failed, noAgent, notInstalled.
@@ -87,7 +87,7 @@ void identity_register(FlBinaryMessenger* messenger) {
   g_autoptr(FlStandardMethodCodec) codec = fl_standard_method_codec_new();
   // Vive tanto como la app.
   static FlMethodChannel* channel = fl_method_channel_new(
-      messenger, "ec.firmamovil/identity", FL_METHOD_CODEC(codec));
+      messenger, "com.eliomartinezb.punoyletra/identity", FL_METHOD_CODEC(codec));
   fl_method_channel_set_method_call_handler(channel, method_call_cb, nullptr,
                                             nullptr);
 }

@@ -16,7 +16,7 @@ val keyFile = rootProject.file("key.properties")
 val key = Properties().apply { if (keyFile.exists()) keyFile.inputStream().use { load(it) } }
 
 android {
-    namespace = "ec.firmamovil.firma_movil"
+    namespace = "com.eliomartinezb.punoyletra"
     compileSdk = flutter.compileSdkVersion
     ndkVersion = flutter.ndkVersion
 
@@ -26,7 +26,7 @@ android {
     }
 
     defaultConfig {
-        applicationId = "ec.firmamovil.firma_movil"
+        applicationId = "com.eliomartinezb.punoyletra"
         // You can update the following values to match your application needs.
         // For more information, see: https://flutter.dev/to/review-gradle-config.
         minSdk = flutter.minSdkVersion

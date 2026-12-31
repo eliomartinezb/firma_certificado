@@ -12,7 +12,7 @@ EXECUTABLE_NAME = firma_movil
 PRODUCT_MODULE_NAME = firma_movil
 
 // The application's bundle identifier
-PRODUCT_BUNDLE_IDENTIFIER = ec.firmamovil.firmaMovil
+PRODUCT_BUNDLE_IDENTIFIER = com.eliomartinezb.punoyletra
 
 // The copyright displayed in application information
-PRODUCT_COPYRIGHT = Copyright © 2026 ec.firmamovil. All rights reserved.
+PRODUCT_COPYRIGHT = Copyright © 2026 com.eliomartinezb. All rights reserved.

@@ -51,7 +51,7 @@ class DefaultFirebaseOptions {
 
   static const FirebaseOptions android = FirebaseOptions(
     apiKey: 'AIzaSyD_q-kT-Uc1CfEH2eyz-W2mgd7f1C5g-bA',
-    appId: '1:592739166164:android:d569655848599e75421841',
+    appId: '1:592739166164:android:60b66b6a6b16e5bf421841',
     messagingSenderId: '592739166164',
     projectId: 'puno-y-letra-ec',
     storageBucket: 'puno-y-letra-ec.firebasestorage.app',
@@ -59,10 +59,10 @@ class DefaultFirebaseOptions {
 
   static const FirebaseOptions ios = FirebaseOptions(
     apiKey: 'AIzaSyAZ3D5lH0tnsLovcT1qHaUR9J2IVtF62Mk',
-    appId: '1:592739166164:ios:ea770684ea28363f421841',
+    appId: '1:592739166164:ios:f0dcde6c3630e0ee421841',
     messagingSenderId: '592739166164',
     projectId: 'puno-y-letra-ec',
     storageBucket: 'puno-y-letra-ec.firebasestorage.app',
-    iosBundleId: 'ec.firmamovil.firmaMovil',
+    iosBundleId: 'com.eliomartinezb.punoyletra',
   );
 }

@@ -8,7 +8,7 @@ import Security
 final class PasswordVault: NSObject, FlutterPlugin {
   static func register(with registrar: FlutterPluginRegistrar) {
     let channel = FlutterMethodChannel(
-      name: "ec.firmamovil/password_vault", binaryMessenger: registrar.messenger())
+      name: "com.eliomartinezb.punoyletra/password_vault", binaryMessenger: registrar.messenger())
     registrar.addMethodCallDelegate(PasswordVault(), channel: channel)
   }
 
@@ -46,7 +46,7 @@ final class PasswordVault: NSObject, FlutterPlugin {
   private func query(_ id: String) -> [CFString: Any] {
     [
       kSecClass: kSecClassGenericPassword,
-      kSecAttrService: "ec.firmamovil.password_vault",
+      kSecAttrService: "com.eliomartinezb.punoyletra.password_vault",
       kSecAttrAccount: id,
     ]
   }

@@ -45,7 +45,7 @@ class AppLock extends ChangeNotifier with WidgetsBindingObserver {
       defaultTargetPlatform == TargetPlatform.linux ? _polkitPrompt() : _localAuthPrompt();
 
   static Future<bool> _polkitPrompt() async {
-    final r = await const MethodChannel('ec.firmamovil/identity')
+    final r = await const MethodChannel('com.eliomartinezb.punoyletra/identity')
         .invokeMethod<String>('authenticate');
     return switch (r) {
       'ok' || 'notInstalled' => true,

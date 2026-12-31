@@ -48,7 +48,7 @@ Todo `.cer` de `assets/cas` pasa a ser de confianza. Al agregar uno, comprobar s
 - `AppLock` bloquea la app entera. `LockGate` va en el `builder` de `MaterialApp`, para tapar también diálogos y rutas sin
   perder su estado. Su observador se registra antes que `MaterialApp`, para recibir «atrás» primero.
 - `PasswordVault` guarda la contraseña sólo si el usuario lo pide, y exige biometría en cada firma. El código nativo está en
-  `PasswordVault.swift` (iOS y macOS) y `PasswordVault.kt`, por el canal `ec.firmamovil/password_vault`; Windows y Linux no
+  `PasswordVault.swift` (iOS y macOS) y `PasswordVault.kt`, por el canal `com.eliomartinezb.punoyletra/password_vault`; Windows y Linux no
   lo tienen. `PasswordVault.prompting` evita que el aviso biométrico cuente como salir de la app.
 - El comportamiento cambia por plataforma (`isDesktop`, `defaultTargetPlatform`): los computadores no tapan la app al perder
   el foco y guardan el PDF en vez de compartirlo. Linux usa polkit y, sin instalar, entra sin bloqueo.

@@ -7,9 +7,9 @@
   "client": [
     {
       "client_info": {
-        "mobilesdk_app_id": "1:592739166164:android:d569655848599e75421841",
+        "mobilesdk_app_id": "1:592739166164:android:60b66b6a6b16e5bf421841",
         "android_client_info": {
-          "package_name": "ec.firmamovil.firma_movil"
+          "package_name": "com.eliomartinezb.punoyletra"
         }
       },
       "oauth_client": [],

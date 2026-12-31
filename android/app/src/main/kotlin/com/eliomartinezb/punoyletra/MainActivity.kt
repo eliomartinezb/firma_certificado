@@ -1,4 +1,4 @@
-package ec.firmamovil.firma_movil
+package com.eliomartinezb.punoyletra
 
 import android.os.Build
 import android.os.Bundle
@@ -18,7 +18,7 @@ class MainActivity : FlutterFragmentActivity() {
 
     override fun configureFlutterEngine(flutterEngine: FlutterEngine) {
         super.configureFlutterEngine(flutterEngine)
-        MethodChannel(flutterEngine.dartExecutor.binaryMessenger, "ec.firmamovil/password_vault")
+        MethodChannel(flutterEngine.dartExecutor.binaryMessenger, "com.eliomartinezb.punoyletra/password_vault")
             .setMethodCallHandler(PasswordVault(this))
     }
 }

@@ -11,7 +11,7 @@ import LocalAuthentication
 final class PasswordVault: NSObject, FlutterPlugin {
   static func register(with registrar: FlutterPluginRegistrar) {
     let channel = FlutterMethodChannel(
-      name: "ec.firmamovil/password_vault", binaryMessenger: registrar.messenger)
+      name: "com.eliomartinezb.punoyletra/password_vault", binaryMessenger: registrar.messenger)
     registrar.addMethodCallDelegate(PasswordVault(), channel: channel)
   }
 
