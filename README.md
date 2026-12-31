@@ -58,11 +58,12 @@ Sin un Windows a mano, `.github/workflows/windows.yml` la compila en GitHub y la
 - El identificador es `com.eliomartinezb.punoyletra` en todas las plataformas. No se puede cambiar después de publicar.
 - Google Play: `tool/crear_clave_android.sh` crea la clave de publicación una sola vez, fuera del repositorio. Después,
   `flutter build appbundle` crea el archivo que se sube. Sin esa clave firma con la de depuración, que Google Play rechaza.
+- App Store: `flutter build ipa` crea el archivo que se sube, con el equipo de Apple `C5E5MAYM8X`.
 - `PRIVACIDAD.md` es la política de privacidad: la app la muestra en «Ajustes» y el mismo texto sirve para la web. Hay que
   actualizarla si cambia lo que la app guarda o envía.
 
 ## Pendiente
-- Comprobar la firma para las tiendas de iPhone y Mac con el equipo de Apple `C5E5MAYM8X`.
+- Reemplazar la imagen de inicio de iPhone, que todavía es la de Flutter.
 - Responder en App Store Connect las preguntas sobre cifrado: la app trae el suyo, además del que ofrece el sistema.
 - Declarar los informes de fallos en App Store y Google Play.
 - Crear el paquete MSIX para Microsoft Store.
