@@ -5,7 +5,11 @@
 // 'flutter create' template.
 
 // The application's name. By default this is also the title of the Flutter window.
-PRODUCT_NAME = firma_movil
+PRODUCT_NAME = Puño y Letra
+
+// El ejecutable y el módulo de Swift no llevan espacios ni eñe.
+EXECUTABLE_NAME = firma_movil
+PRODUCT_MODULE_NAME = firma_movil
 
 // The application's bundle identifier
 PRODUCT_BUNDLE_IDENTIFIER = ec.firmamovil.firmaMovil

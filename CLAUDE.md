@@ -20,6 +20,8 @@ Requiere Flutter 3.44.8. Puede no estar en el PATH: con fvm está en `~/fvm/vers
 - `tool/gen_fixtures.sh` regenera **todos** los certificados de `test/fixtures` (OpenSSL 3.4 o superior; clave `prueba123`).
 - `tool/comprobar_escritorio.dart` es un punto de entrada (`-t`) que prueba en un computador real el almacén del sistema,
   firmar y verificar. `.github/workflows/windows.yml` lo ejecuta en Windows, sólo a mano.
+- `flutter build appbundle` crea el archivo para Google Play. Necesita la clave de `tool/crear_clave_android.sh`; sin ella
+  firma con la de depuración, que Google Play rechaza.
 - `linux/packaging/crear_deb.sh` crea el instalador de Linux, con la política de polkit que necesita el bloqueo.
 
 ## Arquitectura
@@ -57,6 +59,10 @@ Todo `.cer` de `assets/cas` pasa a ser de confianza. Al agregar uno, comprobar s
 - Crashlytics sólo funciona en iPhone y Android, y está apagado hasta que el usuario lo activa. Usar `crashReports.record`,
   que envía el tipo y la traza pero no el mensaje; no llamar a `FirebaseCrashlytics` directamente.
 
+### Privacidad
+`PRIVACIDAD.md` es un recurso de la app (`lib/ui/privacy_page.dart`) y también la política que piden las tiendas. Actualizarla
+si cambia lo que la app guarda o envía. `PrivacyPage` sólo entiende títulos, listas y párrafos de una línea.
+
 ### Tema
 `themeSetting` sigue al sistema hasta que el usuario elige. Lo que se dibuja sobre la hoja del PDF usa `lightColors`, porque
 la hoja es blanca también en modo oscuro.
@@ -68,5 +74,5 @@ la hoja es blanca también en modo oscuro.
 
 ## Limitaciones conocidas
 La lista completa está en «Pendiente» del `README.md`. Sólo se firma con claves RSA (verificar admite también ECDSA), no hay
-sello de tiempo al firmar, y la versión publicable de Android todavía se firma con la clave de depuración.
+sello de tiempo al firmar.
 `syncfusion_flutter_pdf` exige licencia comercial o Community.
