@@ -29,7 +29,7 @@ class SignPage extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) => Scaffold(
-        appBar: AppBar(title: const Text('Firmar'), actions: const [ThemeButton()]),
+        appBar: AppBar(title: const Text('Firmar'), actions: const [SettingsButton()]),
         body: EmptyState(
           icon: Icons.draw_outlined,
           title: 'Firme un documento PDF',
@@ -280,7 +280,8 @@ class _SignSheetState extends State<_SignSheet> {
           _error = cancelled ? null : e.toString();
         });
       }
-    } catch (e) {
+    } catch (e, s) {
+      reportUnexpected(e, s);
       if (mounted) {
         setState(() {
           _busy = false;

@@ -1,0 +1,29 @@
+{
+  "project_info": {
+    "project_number": "592739166164",
+    "project_id": "puno-y-letra-ec",
+    "storage_bucket": "puno-y-letra-ec.firebasestorage.app"
+  },
+  "client": [
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:592739166164:android:d569655848599e75421841",
+        "android_client_info": {
+          "package_name": "ec.firmamovil.firma_movil"
+        }
+      },
+      "oauth_client": [],
+      "api_key": [
+        {
+          "current_key": "AIzaSyD_q-kT-Uc1CfEH2eyz-W2mgd7f1C5g-bA"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": []
+        }
+      }
+    }
+  ],
+  "configuration_version": "1"
+}

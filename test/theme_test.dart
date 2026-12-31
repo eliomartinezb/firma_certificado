@@ -37,9 +37,9 @@ void main() {
     await t.pumpAndSettle();
     expect(shown(), Brightness.dark);
 
-    await t.tap(find.byTooltip('Tema'));
+    await t.tap(find.byTooltip('Ajustes'));
     await t.pumpAndSettle();
-    await t.tap(find.widgetWithText(CheckedPopupMenuItem<ThemeMode>, 'Claro'));
+    await t.tap(find.widgetWithText(CheckedPopupMenuItem<VoidCallback>, 'Tema claro'));
     await t.pumpAndSettle();
     expect(shown(), Brightness.light);
   });

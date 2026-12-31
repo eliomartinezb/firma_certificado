@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter_localizations/flutter_localizations.dart';
 
 import 'data/app_lock.dart';
+import 'data/crash_reports.dart';
 import 'data/services.dart';
 import 'data/theme_setting.dart';
 import 'ui/certificates_page.dart';
@@ -12,6 +13,7 @@ import 'ui/verify_page.dart';
 
 Future<void> main() async {
   WidgetsFlutterBinding.ensureInitialized();
+  await crashReports.start();
   // Antes de dibujar, para no mostrar un instante el otro tema.
   await themeSetting.load();
   runApp(const FirmaMovilApp());

@@ -1,0 +1,5 @@
+# Git en Windows cambiaría los saltos de línea de estos archivos y los dañaría.
+*.pdf binary
+*.p12 binary
+*.pfx binary
+*.cer binary

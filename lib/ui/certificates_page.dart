@@ -74,7 +74,8 @@ class _PasswordDialogState extends State<_PasswordDialog> {
         Navigator.pop(
             context, (identity: id, password: _password.text, remember: _remember));
       }
-    } catch (e) {
+    } catch (e, s) {
+      reportUnexpected(e, s);
       if (mounted) {
         setState(() {
           _busy = false;
@@ -196,7 +197,7 @@ class _CertificatesPageState extends State<CertificatesPage> {
   Widget build(BuildContext context) {
     final items = _items;
     return Scaffold(
-      appBar: AppBar(title: const Text('Certificados'), actions: const [ThemeButton()]),
+      appBar: AppBar(title: const Text('Certificados'), actions: const [SettingsButton()]),
       floatingActionButton: items == null || items.isEmpty
           ? null
           : FloatingActionButton.extended(
