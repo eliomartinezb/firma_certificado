@@ -10,7 +10,7 @@ case "$arch" in
   *) echo "Arquitectura no admitida: $arch" >&2; exit 1 ;;
 esac
 version=$(sed -n 's/^version: *\([^+ ]*\).*/\1/p' pubspec.yaml)
-id=ec.firmamovil.firma_movil
+id=com.eliomartinezb.punoyletra
 
 flutter build linux --release
 
@@ -20,7 +20,7 @@ chmod 755 "$root"
 mkdir -p "$root/DEBIAN" "$root/opt/firma-movil" "$root/usr/bin"
 cp -R "build/linux/$dir/release/bundle/." "$root/opt/firma-movil/"
 ln -s /opt/firma-movil/firma_movil "$root/usr/bin/firma-movil"
-install -Dm644 linux/packaging/ec.firmamovil.policy "$root/usr/share/polkit-1/actions/ec.firmamovil.policy"
+install -Dm644 linux/packaging/com.eliomartinezb.punoyletra.policy "$root/usr/share/polkit-1/actions/com.eliomartinezb.punoyletra.policy"
 install -Dm644 "linux/packaging/$id.desktop" "$root/usr/share/applications/$id.desktop"
 for size in 128 256 512; do
   install -Dm644 "macos/Runner/Assets.xcassets/AppIcon.appiconset/app_icon_$size.png" \
@@ -32,7 +32,7 @@ cat > "$root/DEBIAN/control" <<CONTROL
 Package: firma-movil
 Version: $version
 Architecture: $arch
-Maintainer: Puño y Letra <noreply@firmamovil.invalid>
+Maintainer: Puño y Letra <hello@eliomartinezb.com>
 Section: utils
 Priority: optional
 Depends: libgtk-3-0, libsecret-1-0, polkitd | policykit-1, xdg-desktop-portal

@@ -9,7 +9,7 @@
 	<key>PLIST_VERSION</key>
 	<string>1</string>
 	<key>BUNDLE_ID</key>
-	<string>ec.firmamovil.firmaMovil</string>
+	<string>com.eliomartinezb.punoyletra</string>
 	<key>PROJECT_ID</key>
 	<string>puno-y-letra-ec</string>
 	<key>STORAGE_BUCKET</key>
@@ -25,6 +25,6 @@
 	<key>IS_SIGNIN_ENABLED</key>
 	<true></true>
 	<key>GOOGLE_APP_ID</key>
-	<string>1:592739166164:ios:ea770684ea28363f421841</string>
+	<string>1:592739166164:ios:f0dcde6c3630e0ee421841</string>
 </dict>
 </plist>

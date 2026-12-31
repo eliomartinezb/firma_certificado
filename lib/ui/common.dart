@@ -9,6 +9,7 @@ import '../core/pkcs12.dart';
 import '../data/crash_reports.dart';
 import '../data/password_vault.dart';
 import '../data/theme_setting.dart';
+import 'privacy_page.dart';
 
 const _seed = Color(0xFF0B5C6B);
 final lightColors = ColorScheme.fromSeed(seedColor: _seed);
@@ -247,6 +248,11 @@ class SettingsButton extends StatelessWidget {
                 checked: crashReports.value,
                 child: const Text('Enviar informes de fallos')),
           ],
+          const PopupMenuDivider(),
+          PopupMenuItem(
+              value: () => Navigator.of(context)
+                  .push(MaterialPageRoute<void>(builder: (_) => const PrivacyPage())),
+              child: const Text('Política de privacidad')),
         ],
       );
 }

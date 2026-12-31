@@ -24,7 +24,7 @@ enum VaultSupport { ready, notEnrolled, unsupported }
 /// registra otra cara o huella, y no salen del dispositivo. En Windows y Linux
 /// no hay un equivalente implementado: [support] lo indica y no se guardan.
 class PasswordVault {
-  static const _channel = MethodChannel('ec.firmamovil/password_vault');
+  static const _channel = MethodChannel('com.eliomartinezb.punoyletra/password_vault');
   static int _prompts = 0;
 
   /// Hay un aviso biométrico del sistema en pantalla.

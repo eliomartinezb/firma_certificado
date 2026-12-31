@@ -105,7 +105,7 @@ void main() {
     }, variant: const TargetPlatformVariant({TargetPlatform.macOS, TargetPlatform.windows}));
 
     testWidgets('Linux usa polkit, y sin instalar entra sin bloqueo', (t) async {
-      const identity = MethodChannel('ec.firmamovil/identity');
+      const identity = MethodChannel('com.eliomartinezb.punoyletra/identity');
       addTearDown(() => messenger.setMockMethodCallHandler(identity, null));
       String? reply;
       messenger.setMockMethodCallHandler(identity, (_) async => reply);
@@ -174,7 +174,7 @@ void main() {
   });
 
   group('contraseña guardada', () {
-    const channel = MethodChannel('ec.firmamovil/password_vault');
+    const channel = MethodChannel('com.eliomartinezb.punoyletra/password_vault');
     final vault = <String, String>{};
     String? failure;
     setUp(() {

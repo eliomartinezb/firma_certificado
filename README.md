@@ -1,6 +1,6 @@
 # Puño y Letra: firma electrónica
 
-App Flutter (iOS, Android y macOS; Windows y Linux sin probar) para firmar y verificar PDF con certificados `.p12`/`.pfx`.
+App Flutter (iOS, Android, macOS y Windows; Linux sin probar) para firmar y verificar PDF con certificados `.p12`/`.pfx`.
 Proyecto independiente; no es la aplicación oficial FirmaEC.
 
 ## Uso
@@ -54,11 +54,21 @@ política de polkit que necesita el bloqueo; con `flutter run` la app entra sin 
 Sin un Windows a mano, `.github/workflows/windows.yml` la compila en GitHub y la prueba ahí con
 `tool/comprobar_escritorio.dart` (que también sirve en macOS y Linux).
 
+## Publicar
+- El identificador es `com.eliomartinezb.punoyletra` en todas las plataformas. No se puede cambiar después de publicar.
+- Google Play: `tool/crear_clave_android.sh` crea la clave de publicación una sola vez, fuera del repositorio. Después,
+  `flutter build appbundle` crea el archivo que se sube. Sin esa clave firma con la de depuración, que Google Play rechaza.
+- App Store: `flutter build ipa` crea el archivo que se sube, con el equipo de Apple `C5E5MAYM8X`.
+- `PRIVACIDAD.md` es la política de privacidad: la app la muestra en «Ajustes» y el mismo texto sirve para la web. Hay que
+  actualizarla si cambia lo que la app guarda o envía.
+
 ## Pendiente
-- Declarar los informes de fallos en la política de privacidad, App Store y Google Play.
-- Antes de publicar en Android: firmar con una clave propia. `build.gradle.kts` usa todavía la de depuración.
-- Compilar y probar en Windows y Linux: el código está, pero nunca se ha ejecutado ahí.
-- Para repartir la versión de Mac hay que firmarla con «Developer ID» y notarizarla con Apple.
+- Reemplazar la imagen de inicio de iPhone, que todavía es la de Flutter.
+- Responder en App Store Connect las preguntas sobre cifrado: la app trae el suyo, además del que ofrece el sistema.
+- Declarar los informes de fallos en App Store y Google Play.
+- Crear el paquete MSIX para Microsoft Store.
+- Compilar y probar en Linux: el código está, pero nunca se ha ejecutado ahí.
+- Para repartir la versión de Mac fuera de la Mac App Store hay que firmarla con «Developer ID» y notarizarla con Apple.
 - Probar la biometría en teléfonos reales: el simulador de iPhone sólo la imita, y en Android no se ha probado guardar la
   contraseña ni firmar con huella (sí la entrada con el código).
 - Probar con un certificado real y contrastar el resultado con FirmaEC.
